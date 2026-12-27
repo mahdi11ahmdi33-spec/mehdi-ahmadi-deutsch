@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243b">
+<title>نصب Mehdi Deutsch</title>
+
+<link rel="manifest" href="./install/manifest.json">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#10243b;
+ color:white;
+ font-family:Tahoma,sans-serif;
+ padding:20px;
+}
+.card{
+ width:100%;
+ max-width:380px;
+ background:#193b58;
+ border:1px solid #34718e;
+ border-radius:25px;
+ padding:30px 22px;
+ text-align:center;
+}
+.logo{
+ width:85px;height:85px;
+ margin:auto;
+ display:grid;
+ place-items:center;
+ background:#dffaff;
+ color:#10243b;
+ border-radius:24px;
+ font-size:28px;
+ font-weight:bold;
+}
+h2{margin-top:22px}
+p{color:#c8dce9;line-height:2}
+button{
+ width:100%;
+ padding:16px;
+ border:0;
+ border-radius:14px;
+ background:#43d2dc;
+ color:#10243b;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:15px;
+}
+small{display:block;margin-top:18px;color:#b8d2df}
+</style>
+</head>
+<body>
+
+<div class="card">
+ <div class="logo">DE</div>
+ <h2>Mehdi Deutsch</h2>
+ <p>آموزش زبان آلمانی را مانند یک برنامه روی گوشی خود نصب کن.</p>
+
+ <button id="installBtn">نصب برنامه</button>
+
+ <small id="status">آماده نصب روی گوشی شما</small>
+</div>
+
+<script>
+let deferredPrompt;
+const btn=document.getElementById("installBtn");
+const status=document.getElementById("status");
+
+window.addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();
+ deferredPrompt=e;
+ btn.disabled=false;
+});
+
+btn.addEventListener("click",async()=>{
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  const result=await deferredPrompt.userChoice;
+  status.textContent=result.outcome==="accepted"
+   ?"درخواست نصب پذیرفته شد."
+   :"نصب لغو شد.";
+  deferredPrompt=null;
+ }else{
+  status.textContent=
+   "از منوی سه‌نقطه Chrome گزینه نصب برنامه یا افزودن به صفحه اصلی را انتخاب کن.";
+ }
+});
+
+window.addEventListener("appinstalled",()=>{
+ status.textContent="برنامه با موفقیت نصب شد.";
+ btn.style.display="none";
+});
+</script>
+
+</body>
+</html>
