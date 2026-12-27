@@ -1,0 +1,9 @@
+mehdi-ahmadi-deutsch/
+│
+├── index.html
+├── install.html
+│
+└── install/
+    ├── manifest.json
+    ├── icon-192.png
+    └── icon-512.png
