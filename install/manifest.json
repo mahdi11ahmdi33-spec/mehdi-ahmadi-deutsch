@@ -1,13 +1,13 @@
 
 {
-  "id": "./",
+  "id": "../",
   "name": "Mehdi Deutsch",
   "short_name": "Deutsch",
-  "description": "آموزش زبان آلمانی با Mehdi Deutsch",
+  "description": "آموزش زبان آلمانی و انگلیسی با Mehdi Deutsch",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "../",
+  "scope": "../",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#10243b",
