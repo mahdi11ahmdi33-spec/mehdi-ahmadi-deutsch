@@ -1,4 +1,4 @@
-const CACHE_NAME = "mehdi-deutsch-v1";
+const CACHE_NAME = "mehdi-deutsch-v2";
 
 self.addEventListener("install", event => {
   event.waitUntil(
