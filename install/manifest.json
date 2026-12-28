@@ -25,5 +25,28 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "./home.png",
+      "sizes": "384x832",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "صفحه اصلی"
+    },
+    {
+      "src": "./alphabet.png",
+      "sizes": "384x832",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "آموزش الفبا"
+    },
+    {
+      "src": "./a1.png",
+      "sizes": "384x832",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "درس‌های سطح A1"
+    }
   ]
 }
