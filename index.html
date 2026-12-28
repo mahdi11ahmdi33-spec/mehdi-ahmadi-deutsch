@@ -1088,10 +1088,15 @@ newQuestion();
 
 /* نصب برنامه؛ همان مسیرهای قبلی حفظ شده‌اند */
 let installPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{
-e.preventDefault();
-installPrompt=e;
-$('installBar').style.display='block';
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  installPrompt = e;
+  $('installBar').style.display = 'block';
+});
+
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  $('installBar').style.display = 'none';
 });
 
 $('installBtn').addEventListener('click',async()=>{
