@@ -1086,30 +1086,66 @@ drawCustom();
 stats();
 newQuestion();
 
-/* نصب برنامه؛ همان مسیرهای قبلی حفظ شده‌اند */
-let installPrompt=null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  installPrompt = e;
-  $('installBar').style.display = 'block';
+/* سیستم نصب Mehdi Deutsch */
+
+let installPrompt = null;
+
+const installBar = $('installBar');
+const installBtn = $('installBtn');
+
+function isAppInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         window.navigator.standalone === true;
+}
+
+// بررسی نصب بودن برنامه
+if (isAppInstalled()) {
+  installBar.style.display = 'none';
+} else {
+  installBar.style.display = 'block';
+}
+
+// دریافت درخواست نصب از مرورگر
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPrompt = event;
+  installBar.style.display = 'block';
+  installBtn.textContent = '📲 نصب برنامه روی گوشی';
 });
 
+// کلیک روی دکمه نصب
+installBtn.addEventListener('click', async () => {
+
+  if (!installPrompt) {
+    alert(
+      'برای نصب برنامه:\n\n' +
+      'در Chrome منوی سه نقطه را باز کن.\n' +
+      'گزینه Install app یا Add to Home screen را انتخاب کن.'
+    );
+    return;
+  }
+
+  try {
+    installPrompt.prompt();
+
+    const result = await installPrompt.userChoice;
+
+    if (result.outcome === 'accepted') {
+      installBar.style.display = 'none';
+    }
+
+    installPrompt = null;
+
+  } catch (error) {
+    console.log('Install error:', error);
+  }
+});
+
+// پس از نصب موفق
 window.addEventListener('appinstalled', () => {
   installPrompt = null;
-  $('installBar').style.display = 'none';
+  installBar.style.display = 'none';
 });
-
-$('installBtn').addEventListener('click',async()=>{
-if(!installPrompt){
-alert('از منوی Chrome گزینه Add to Home screen یا Install app را انتخاب کن.');
-return;
-}
-installPrompt.prompt();
-await installPrompt.userChoice;
-installPrompt=null;
-$('installBar').style.display='none';
-});
-
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
 window.addEventListener('load',()=>{
 navigator.serviceWorker.register('./sw.js').catch(e=>console.log('SW:',e));
